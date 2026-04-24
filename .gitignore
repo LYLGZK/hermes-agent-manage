@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# Claude Code local context
+claude.md
+dist-electron/

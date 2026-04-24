@@ -1,0 +1,135 @@
+# Hermes Provider 扩展配置文件
+# 此文件定义支持的 LLM Provider 和辅助模型类型
+# 放置位置：~/.hermes/providers.yaml
+# 
+# 如果此文件不存在，系统会自动创建默认配置
+# 用户可以编辑此文件来添加、修改或删除 Provider
+
+# 支持的 LLM Provider 列表
+providers:
+  # 基础 Provider
+  - id: openrouter
+    name: OpenRouter
+    icon: "🌐"
+    description: "支持 200+ 模型"
+
+  - id: anthropic
+    name: Anthropic
+    icon: "🤖"
+    description: "Claude 系列模型"
+
+  - id: nous
+    name: Nous Portal
+    icon: "🔮"
+    description: "Nous Research 官方"
+
+  - id: openai
+    name: OpenAI
+    icon: "💬"
+    description: "GPT 系列模型"
+
+  - id: gemini
+    name: Google Gemini
+    icon: "🔷"
+    description: "Google AI 模型"
+
+  - id: deepseek
+    name: DeepSeek
+    icon: "🦊"
+    description: "国产大模型"
+
+  - id: zai
+    name: "Z.AI / 智谱"
+    icon: "📊"
+    description: "智谱 AI GLM"
+
+  - id: kimi
+    name: "Kimi / 月之暗面"
+    icon: "🌙"
+    description: "Moonshot AI"
+
+  - id: minimax
+    name: MiniMax
+    icon: "📱"
+    description: "MiniMax 国际版"
+
+  - id: huggingface
+    name: HuggingFace
+    icon: "🤗"
+    description: "开源模型平台"
+
+  - id: nvidia
+    name: NVIDIA NIM
+    icon: "🟢"
+    description: "NVIDIA NIM"
+
+  - id: ollama
+    name: Ollama
+    icon: "🦙"
+    description: "本地模型服务"
+
+  - id: custom
+    name: 自定义端点
+    icon: "⚙️"
+    description: "OpenAI 兼容端点"
+
+  - id: auto
+    name: 自动检测
+    icon: "🔄"
+    description: "自动检测可用 Provider"
+
+  # === 示例：添加自定义 Provider ===
+  # - id: my-custom-provider
+  #   name: 我的自定义 Provider
+  #   icon: "⭐"
+  #   description: "这是我添加的自定义 Provider"
+  #   base_url: "https://api.example.com/v1"
+  #   api_key_env: "MY_CUSTOM_API_KEY"  # 对应的环境变量名
+
+# 辅助模型类型配置
+auxiliary_types:
+  - id: vision
+    name: 视觉分析
+    description: "图像分析和浏览器截图"
+    icon: "👁️"
+
+  - id: web_extract
+    name: 网页提取
+    description: "网页内容提取"
+    icon: "🌐"
+
+  - id: approval
+    name: 命令审批
+    description: "危险命令分类"
+    icon: "✅"
+
+  - id: compression
+    name: 上下文压缩
+    description: "上下文压缩模型"
+    icon: "📦"
+
+  - id: session_search
+    name: 会话搜索
+    description: "跨会话搜索摘要"
+    icon: "🔍"
+
+  - id: skills_hub
+    name: 技能中心
+    description: "技能管理模型"
+    icon: "🎯"
+
+  - id: mcp
+    name: MCP 调度
+    description: "MCP 工具调度"
+    icon: "🔧"
+
+  - id: flush_memories
+    name: 记忆刷新
+    description: "记忆刷新模型"
+    icon: "💭"
+
+  # === 示例：添加自定义辅助模型类型 ===
+  # - id: custom_analysis
+  #   name: 自定义分析
+  #   description: "自定义分析任务"
+  #   icon: "🔬"
