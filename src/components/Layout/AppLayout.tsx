@@ -95,6 +95,11 @@ const menuItems = [
     label: '工具管理',
   },
   {
+    key: '/mcp-servers',
+    icon: <ApiOutlined />,
+    label: 'MCP管理',
+  },
+  {
     key: '/learn-center',
     icon: <ReadOutlined />,
     label: '学习中心',
@@ -167,12 +172,17 @@ export default function AppLayout() {
   }
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout style={{ height: '100vh', overflow: 'hidden' }}>
       <Sider
         width={240}
         style={{
           background: colorBgContainer,
           borderRight: '1px solid rgba(255,255,255,0.1)',
+          overflow: 'auto',
+          height: '100vh',
+          position: 'sticky',
+          top: 0,
+          left: 0,
         }}
       >
         <div
@@ -204,7 +214,7 @@ export default function AppLayout() {
         />
       </Sider>
 
-      <Layout>
+      <Layout style={{ overflow: 'hidden' }}>
         {location.pathname !== '/learn-center' && (
           <Header
             style={{
@@ -232,7 +242,8 @@ export default function AppLayout() {
         <Content
           style={{
             padding: location.pathname === '/learn-center' ? 0 : 24,
-            minHeight: location.pathname === '/learn-center' ? '100vh' : 'calc(100vh - 64px)',
+            height: location.pathname === '/learn-center' ? '100%' : 'calc(100vh - 64px)',
+            overflowY: 'auto',
             background: '#0a0a0a',
           }}
         >

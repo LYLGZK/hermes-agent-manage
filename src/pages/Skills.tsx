@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Card, Typography, Space, Tag, Button, Empty, Spin, Collapse, Input, Row, Col, Modal, message, Select } from 'antd'
-import { FolderOpenOutlined, SearchOutlined, ImportOutlined } from '@ant-design/icons'
+import { FolderOpenOutlined, SearchOutlined, ImportOutlined, RightOutlined } from '@ant-design/icons'
 import { useHermesStore } from '../stores/hermesStore'
 import PageInfo from '../components/Layout/PageInfo'
 
@@ -8,6 +9,7 @@ const { Title, Text } = Typography
 
 export default function SkillsPage() {
   const { skills, hermesPath, loadSkills, installSkill, openInEditor, isLoading } = useHermesStore()
+  const navigate = useNavigate()
   const [searchText, setSearchText] = useState('')
   const [importVisible, setImportVisible] = useState(false)
   const [importIdentifier, setImportIdentifier] = useState('')
@@ -233,8 +235,19 @@ export default function SkillsPage() {
             children: (
               <Space direction="vertical" style={{ width: '100%' }} size="small">
                 {categorySkills.map((skill) => (
-                  <Card key={skill.id} size="small" variant="borderless" style={{ background: '#1a1a1a' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <Card
+                    key={skill.id}
+                    size="small"
+                    variant="borderless"
+                    style={{
+                      background: '#1a1a1a',
+                      cursor: 'pointer',
+                      transition: 'background 0.2s, box-shadow 0.2s',
+                    }}
+                    hoverable
+                    onClick={() => navigate(`/skills/${encodeURIComponent(skill.id)}`)}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div style={{ flex: 1 }}>
                         <Space>
                           <Tag color={skill.enabled ? 'green' : 'default'}>
@@ -250,13 +263,19 @@ export default function SkillsPage() {
                           </div>
                         )}
                       </div>
-                      <Button
-                        size="small"
-                        icon={<FolderOpenOutlined />}
-                        onClick={() => handleOpenFolder(skill.path)}
-                      >
-                        打开
-                      </Button>
+                      <Space>
+                        <Button
+                          size="small"
+                          icon={<FolderOpenOutlined />}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            handleOpenFolder(skill.path)
+                          }}
+                        >
+                          打开
+                        </Button>
+                        <RightOutlined style={{ color: '#666', marginLeft: 4 }} />
+                      </Space>
                     </div>
                   </Card>
                 ))}

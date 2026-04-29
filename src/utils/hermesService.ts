@@ -15,7 +15,11 @@ declare global {
       getSessionDetail: (hermesPath: string, sessionId: string) => Promise<{ success: boolean; session?: Session; error?: string }>;
       listMemories: (hermesPath: string) => Promise<{ success: boolean; memories?: Memory[]; error?: string }>;
       listSkills: (hermesPath: string) => Promise<{ success: boolean; skills?: Skill[]; error?: string }>;
-  installSkill: (identifier: string, category?: string, method?: 'hermes' | 'npx') => Promise<{ success: boolean; output?: string; error?: string }>;
+      installSkill: (identifier: string, category?: string, method?: 'hermes' | 'npx') => Promise<{ success: boolean; output?: string; error?: string }>;
+      getSkillDetail: (skillPath: string) => Promise<{ success: boolean; detail?: SkillDetail; error?: string }>;
+      readSkillFile: (filePath: string) => Promise<{ success: boolean; content?: string; error?: string }>;
+      writeSkillFile: (filePath: string, content: string) => Promise<{ success: boolean; error?: string }>;
+      listMcpServers: (hermesPath: string) => Promise<{ success: boolean; servers?: McpServerInfo[]; error?: string }>;
       listPlugins: () => Promise<{ success: boolean; plugins?: Plugin[]; error?: string }>;
       enablePlugin: (name: string) => Promise<{ success: boolean; error?: string }>;
       disablePlugin: (name: string) => Promise<{ success: boolean; error?: string }>;
@@ -36,7 +40,7 @@ declare global {
   }
 }
 
-import type { HermesConfig, EnvVariable, Session, Memory, Skill, LogFile, FileInfo, Plugin, Tool } from '../types'
+import type { HermesConfig, EnvVariable, Session, Memory, Skill, SkillDetail, McpServerInfo, LogFile, FileInfo, Plugin, Tool } from '../types'
 import { createLogger } from './logger'
 
 const log = createLogger('hermesService')
@@ -215,6 +219,54 @@ export async function installSkill(identifier: string, category?: string, method
       throw new Error(result.error || '安装技能失败')
     }
   }
+}
+
+// 获取技能详情
+export async function getSkillDetail(skillPath: string): Promise<SkillDetail> {
+  if (window.electronAPI) {
+    const result = await window.electronAPI.getSkillDetail(skillPath)
+    if (result.success && result.detail) {
+      return result.detail
+    }
+    throw new Error(result.error || '获取技能详情失败')
+  }
+  throw new Error('Electron API 不可用')
+}
+
+// 读取技能关联文件内容
+export async function readSkillFile(filePath: string): Promise<string> {
+  if (window.electronAPI) {
+    const result = await window.electronAPI.readSkillFile(filePath)
+    if (result.success) {
+      return result.content || ''
+    }
+    throw new Error(result.error || '读取文件失败')
+  }
+  throw new Error('Electron API 不可用')
+}
+
+// 写入技能文件
+export async function writeSkillFile(filePath: string, content: string): Promise<void> {
+  if (window.electronAPI) {
+    const result = await window.electronAPI.writeSkillFile(filePath, content)
+    if (!result.success) {
+      throw new Error(result.error || '写入文件失败')
+    }
+    return
+  }
+  throw new Error('Electron API 不可用')
+}
+
+// 获取 MCP Server 列表
+export async function listMcpServers(hermesPath: string): Promise<McpServerInfo[]> {
+  if (window.electronAPI) {
+    const result = await window.electronAPI.listMcpServers(hermesPath)
+    if (!result.success) {
+      throw new Error(result.error || '获取 MCP 服务列表失败')
+    }
+    return result.servers || []
+  }
+  throw new Error('Electron API 不可用')
 }
 
 // 加载插件列表

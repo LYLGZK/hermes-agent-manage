@@ -10,9 +10,13 @@ import SessionDetailPage from './pages/SessionDetail'
 import MemoriesPage from './pages/Memories'
 import CheckpointsPage from './pages/Checkpoints'
 import SkillsPage from './pages/Skills'
+import SkillDetailPage from './pages/SkillDetail'
 import LogsPage from './pages/Logs'
 import PluginsPage from './pages/Plugins'
 import ToolsPage from './pages/Tools'
+import McpServersPage from './pages/McpServers'
+import McpServerDetailPage from './pages/McpServerDetail'
+import McpToolDetailPage from './pages/McpToolDetail'
 import LearnCenterPage from './pages/LearnCenter'
 import SettingsPage from './pages/Settings'
 import ScheduledTasksPage from './pages/ScheduledTasks'
@@ -34,8 +38,12 @@ function App() {
         <Route path="checkpoints" element={<CheckpointsPage />} />
         <Route path="scheduled-tasks" element={<ScheduledTasksPage />} />
         <Route path="skills" element={<SkillsPage />} />
+        <Route path="skills/:skillId" element={<SkillDetailPage />} />
         <Route path="plugins" element={<PluginsPage />} />
         <Route path="tools" element={<ToolsPage />} />
+        <Route path="mcp-servers" element={<McpServersPage />} />
+        <Route path="mcp-servers/:serverName" element={<McpServerDetailPage />} />
+        <Route path="mcp-servers/:serverName/:toolName" element={<McpToolDetailPage />} />
         <Route path="learn-center" element={<LearnCenterPage />} />
         <Route path="logs" element={<LogsPage />} />
         <Route path="operation-logs" element={<OperationLogsPage />} />

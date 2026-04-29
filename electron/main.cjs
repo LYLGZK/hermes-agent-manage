@@ -132,7 +132,7 @@ function createWindow() {
 
   // 开发模式加载本地服务器
   if (process.env.NODE_ENV === 'development' || process.argv.includes('--dev')) {
-    mainWindow.loadURL('http://localhost:3000');
+    mainWindow.loadURL('http://localhost:3005');
     mainWindow.webContents.openDevTools();
   } else {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
@@ -223,7 +223,7 @@ function registerAllIPC() {
   commandsModule.register(ipcMain, commonDeps);
 
   // 14. Skills
-  skillsModule.register(ipcMain, { path, fs });
+  skillsModule.register(ipcMain, { path, fs, yaml });
 
   // 15. Logs
   logsModule.register(ipcMain, { path, fs });

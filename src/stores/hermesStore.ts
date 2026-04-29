@@ -28,6 +28,10 @@ interface HermesStore extends HermesState {
   updateTool: (toolName: string, pluginName: string) => Promise<void>
   loadSkills: () => Promise<void>
   installSkill: (identifier: string, category?: string, method?: 'hermes' | 'npx') => Promise<void>
+  loadSkillDetail: (skillPath: string) => Promise<void>
+  saveSkillMd: (filePath: string, content: string) => Promise<void>
+  clearSkillDetail: () => void
+  loadMcpServers: () => Promise<void>
   loadLogs: () => Promise<void>
   openInEditor: (filePath: string) => Promise<void>
   setCurrentSession: (session: Session | null) => void
@@ -43,6 +47,8 @@ export const useHermesStore = create<HermesStore>((set, get) => ({
   currentSession: null,
   memories: [],
   skills: [],
+  currentSkillDetail: null,
+  mcpServers: [],
   plugins: [],
   tools: [],
   logs: [],
@@ -421,6 +427,58 @@ export const useHermesStore = create<HermesStore>((set, get) => ({
     } finally {
       // 确保 isLoading 一定被重置（loadSkills 内部也会设置，但这里兜底）
       set({ isLoading: false })
+    }
+  },
+
+  loadSkillDetail: async (skillPath: string) => {
+    set({ isLoading: true, error: null })
+    try {
+      const detail = await hermesService.getSkillDetail(skillPath)
+      set({ currentSkillDetail: detail, isLoading: false })
+    } catch (error) {
+      set({
+        error: error instanceof Error ? error.message : '获取技能详情失败',
+        isLoading: false,
+      })
+    }
+  },
+
+  saveSkillMd: async (filePath: string, content: string) => {
+    set({ isLoading: true, error: null })
+    try {
+      await hermesService.writeSkillFile(filePath, content)
+      // 保存后更新 currentSkillDetail 中的 skillMdContent
+      const { currentSkillDetail } = get()
+      if (currentSkillDetail) {
+        set({
+          currentSkillDetail: { ...currentSkillDetail, skillMdContent: content },
+          isLoading: false,
+        })
+      } else {
+        set({ isLoading: false })
+      }
+    } catch (error) {
+      set({
+        error: error instanceof Error ? error.message : '保存技能文件失败',
+        isLoading: false,
+      })
+      throw error
+    }
+  },
+
+  clearSkillDetail: () => {
+    set({ currentSkillDetail: null })
+  },
+
+  loadMcpServers: async () => {
+    const { hermesPath } = get()
+    if (!hermesPath) return
+    set({ isLoading: true, error: null })
+    try {
+      const servers = await hermesService.listMcpServers(hermesPath)
+      set({ mcpServers: servers, isLoading: false })
+    } catch (error: any) {
+      set({ error: error.message, isLoading: false })
     }
   },
 

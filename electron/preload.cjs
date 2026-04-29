@@ -30,6 +30,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   listMemories: (hermesPath) => ipcRenderer.invoke('get-memories'),
   listSkills: (hermesPath) => ipcRenderer.invoke('list-skills', hermesPath),
   installSkill: (identifier, category, method) => ipcRenderer.invoke('install-skill', identifier, category, method),
+  getSkillDetail: (skillPath) => ipcRenderer.invoke('get-skill-detail', skillPath),
+  readSkillFile: (filePath) => ipcRenderer.invoke('read-skill-file', filePath),
+  writeSkillFile: (filePath, content) => ipcRenderer.invoke('write-skill-file', filePath, content),
+  listMcpServers: (hermesPath) => ipcRenderer.invoke('list-mcp-servers', hermesPath),
   listLogs: (hermesPath) => ipcRenderer.invoke('list-logs', hermesPath),
   
   // 操作日志

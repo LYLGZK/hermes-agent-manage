@@ -10,7 +10,7 @@ export default defineConfig({
         },
     },
     server: {
-        port: 3000,
+        port: 3005,
         host: '127.0.0.1',
         strictPort: true, // 端口冲突时报错而不是自动换端口
     },

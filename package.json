@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:electron": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && cross-env NODE_ENV=development electron .\"",
+    "dev:electron": "concurrently \"npm run dev\" \"wait-on http://localhost:3005 && cross-env NODE_ENV=development electron .\"",
     "build": "tsc -b && vite build",
     "build:electron": "npm run build && electron-builder",
     "build:mac": "npm run build && electron-builder --mac dmg",

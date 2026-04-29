@@ -1,0 +1,1 @@
+{"id":"q001","question":"什么是 RAG（检索增强生成）？请解释 RAG 的核心工作流程，并说明它相比纯 LLM 生成的主要优势。","module":"06-rag","difficulty":"easy","tags":["rag","retrieval","generation","architecture"],"created_at":"2026-04-28T15:00:00Z","references":["article:1","article:2","article:3","article:4","article:5"]}

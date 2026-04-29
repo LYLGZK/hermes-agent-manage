@@ -179,6 +179,58 @@ export interface Skill {
   path: string
   enabled: boolean
   createdAt: string
+  category?: string
+}
+
+// 技能详情类型
+export interface SkillDetail {
+  id: string
+  name: string
+  description: string
+  path: string
+  enabled: boolean
+  createdAt: string
+  category?: string
+  skillMdContent: string
+  linkedFiles: SkillLinkedFile[]
+  mcpServers: string[]       // 该技能引用的 MCP server 名称列表（从 SKILL.md 解析）
+}
+
+// 技能关联文件
+export interface SkillLinkedFile {
+  name: string
+  path: string
+  type: 'references' | 'templates' | 'scripts' | 'assets' | 'other'
+  size: number
+  modifiedAt: string
+  content?: string
+}
+
+// MCP Server 信息
+export interface McpServerInfo {
+  name: string               // MCP server 名称（如 time, filesystem, github）
+  transport: 'stdio' | 'http' // 传输类型
+  command?: string            // stdio 传输的命令
+  args?: string[]             // stdio 传输的参数
+  url?: string                // http 传输的 URL
+  enabled: boolean            // 是否已配置/启用
+  tools: McpToolInfo[]        // 该 server 提供的工具列表
+}
+
+// MCP 工具信息
+export interface McpToolInfo {
+  name: string                // 工具全名（如 mcp_time_get_current_time）
+  description: string         // 工具描述
+  serverName: string          // 所属 MCP server 名称
+  toolName: string            // 工具短名（如 get_current_time）
+  enabled: boolean            // 是否启用
+  parameters?: Array<{        // 工具参数
+    name: string
+    type: string
+    description: string
+    required: boolean
+    default?: any
+  }>
 }
 
 // 日志类型
@@ -214,6 +266,8 @@ export interface HermesState {
   currentSession: Session | null
   memories: Memory[]
   skills: Skill[]
+  currentSkillDetail: SkillDetail | null
+  mcpServers: McpServerInfo[]
   plugins: Plugin[]
   tools: Tool[]
   logs: LogFile[]
